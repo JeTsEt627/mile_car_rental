@@ -23,9 +23,9 @@ class AndroidEntryRepository(context: Context) : EntryRepository {
     private val preferences = context.getSharedPreferences("mile_entry", Context.MODE_PRIVATE)
     private val manager = requireNotNull(context.getSystemService(ConnectivityManager::class.java))
     // Lazy construction keeps disk access and SDK initialization off the UI thread.
-    private val client by lazy {
+    internal val client by lazy {
         if (BuildConfig.SUPABASE_URL.isBlank() || BuildConfig.SUPABASE_KEY.isBlank()) null
-        else createSupabaseClient(BuildConfig.SUPABASE_URL, BuildConfig.SUPABASE_KEY) { install(Auth) { alwaysAutoRefresh = false } }
+        else createSupabaseClient(BuildConfig.SUPABASE_URL, BuildConfig.SUPABASE_KEY) { install(Auth) { alwaysAutoRefresh = false; flowType = io.github.jan.supabase.auth.FlowType.PKCE } }
     }
     override fun isOnline(): Boolean {
         val capabilities = manager.getNetworkCapabilities(manager.activeNetwork) ?: return false
