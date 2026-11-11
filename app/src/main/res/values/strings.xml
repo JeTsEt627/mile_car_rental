@@ -1,0 +1,28 @@
+<resources>
+<string name="app_name">MILE</string>
+<string name="slogan">Твой маршрут. Твои правила.</string>
+<string name="skip">Пропустить</string>
+<string name="next">Далее</string>
+<string name="go">Поехали</string>
+<string name="retry">Повторить попытку</string>
+<string name="no_connection">Нет подключения к интернету</string>
+<string name="connection_hint">Проверьте подключение и повторите попытку</string>
+<string name="still_offline">Подключение пока недоступно. Попробуйте ещё раз.</string>
+<string name="backend_error">Не удалось проверить сессию. Проверьте соединение и повторите попытку.</string>
+<string name="storage_error">Не удалось сохранить результат. Повторите попытку.</string>
+<string name="logo_description">MILE — монограмма в форме дороги</string>
+<string name="page_indicator">Слайд %1$d из 3</string>
+<string name="title_1">Автомобиль под твой маршрут</string>
+<string name="body_1">Выбирай подходящий автомобиль для любой поездки</string>
+<string name="title_2">Все условия под контролем</string>
+<string name="body_2">Аренда без лишних сложностей и неожиданностей</string>
+<string name="title_3">Больше свободы в пути</string>
+<string name="body_3">Выбирай, бронируй и отправляйся навстречу планам</string>
+<string name="welcome">Добро пожаловать в MILE</string>
+<string name="auth_stage">Вход и регистрация</string>
+<string name="lab2_hint">Знакомство завершено. Вход и регистрация скоро появятся.</string>
+<string name="home_hint">Твой следующий маршрут начинается здесь.</string>
+<string name="close">Закрыть приложение</string>
+<string name="checking">Проверяем подключение…</string>
+<string name="loading">Загружаем MILE…</string>
+</resources>

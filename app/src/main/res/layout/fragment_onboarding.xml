@@ -1,0 +1,11 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="@dimen/screen_padding">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+<TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/app_name" style="@style/Mile.Title" />
+<com.google.android.material.button.MaterialButton android:id="@+id/skip" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/skip" android:textAllCaps="false" />
+</LinearLayout>
+<androidx.viewpager2.widget.ViewPager2 android:id="@+id/pager" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" />
+<TextView android:id="@+id/indicator" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textColor="@color/accent" android:padding="@dimen/small_space" android:accessibilityLiveRegion="polite" />
+<ProgressBar android:id="@+id/progress" android:layout_width="32dp" android:layout_height="32dp" android:layout_gravity="center_horizontal" android:visibility="gone" android:contentDescription="@string/loading" />
+<TextView android:id="@+id/error" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/error" android:accessibilityLiveRegion="polite" />
+<com.google.android.material.button.MaterialButton android:id="@+id/next" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/next" />
+</LinearLayout>

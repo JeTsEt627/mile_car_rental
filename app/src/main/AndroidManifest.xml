@@ -1,0 +1,9 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <application android:name=".MileApplication" android:allowBackup="false" android:label="@string/app_name" android:icon="@drawable/ic_mile" android:supportsRtl="true" android:theme="@style/Theme.Mile" android:usesCleartextTraffic="false">
+        <activity android:name=".presentation.MainActivity" android:exported="true" android:theme="@style/Theme.Mile.Starting">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity>
+    </application>
+</manifest>
