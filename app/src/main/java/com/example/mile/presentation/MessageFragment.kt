@@ -27,14 +27,6 @@ class MessageFragment : Fragment(R.layout.fragment_message) {
                     title.setText(R.string.no_connection); body.setText(R.string.connection_hint)
                     action.setOnClickListener { model.retry() }
                 }
-                Screen.AUTH -> {
-                    title.setText(R.string.slogan); body.setText(R.string.lab2_hint)
-                    action.setText(R.string.close); action.setOnClickListener { requireActivity().finish() }
-                }
-                Screen.HOME -> {
-                    title.setText(R.string.welcome); body.setText(R.string.home_hint)
-                    action.setText(R.string.close); action.setOnClickListener { requireActivity().finish() }
-                }
                 else -> { action.isVisible = false; body.isVisible = false }
             }
             viewLifecycleOwner.lifecycleScope.launch {

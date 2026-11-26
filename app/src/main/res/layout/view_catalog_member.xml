@@ -1,0 +1,237 @@
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:visibility="gone">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/catalog_padding">
+
+        <LinearLayout
+            android:id="@+id/settings_panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/profile_link"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space"
+                android:clickable="true"
+                android:focusable="true"
+                app:cardBackgroundColor="@color/surface"
+                app:cardCornerRadius="@dimen/catalog_card_radius"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/outline"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:padding="@dimen/space">
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/settings_avatar"
+                        android:layout_width="@dimen/catalog_avatar_compact"
+                        android:layout_height="@dimen/catalog_avatar_compact"
+                        android:background="@drawable/bg_catalog_avatar"
+                        android:importantForAccessibility="no"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_catalog_person"
+                        app:shapeAppearanceOverlay="@style/ShapeAppearance.Mile.Circle" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/settings_name"
+                            style="@style/Mile.CardHeading"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+
+                        <TextView
+                            android:id="@+id/settings_email"
+                            style="@style/Mile.SupportingText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_catalog_next" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/bookings"
+                style="@style/Widget.Mile.SettingsRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:drawableEnd="@drawable/ic_catalog_next"
+                android:text="@string/catalog_bookings" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/theme"
+                style="@style/Widget.Mile.SettingsRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:drawableEnd="@drawable/ic_catalog_next"
+                android:text="@string/catalog_theme" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/notifications"
+                style="@style/Widget.Mile.SettingsRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:drawableEnd="@drawable/ic_catalog_next"
+                android:text="@string/catalog_notifications" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/add_car"
+                style="@style/Widget.Mile.SettingsRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:drawableEnd="@drawable/ic_catalog_next"
+                android:text="@string/catalog_add_car" />
+
+            <com.google.android.material.divider.MaterialDivider
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:dividerColor="@color/outline" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/help"
+                style="@style/Widget.Mile.SettingsRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:drawableEnd="@drawable/ic_catalog_next"
+                android:text="@string/catalog_help" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/invite"
+                style="@style/Widget.Mile.SettingsRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:drawableEnd="@drawable/ic_catalog_next"
+                android:text="@string/catalog_invite" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/profile_panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/profile_avatar"
+                android:layout_width="@dimen/catalog_avatar_size"
+                android:layout_height="@dimen/catalog_avatar_size"
+                android:layout_gravity="center_horizontal"
+                android:background="@drawable/bg_catalog_avatar"
+                android:clickable="true"
+                android:contentDescription="@string/catalog_change_avatar"
+                android:focusable="true"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_catalog_person"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.Mile.Circle" />
+
+            <TextView
+                android:id="@+id/profile_name"
+                style="@style/Mile.CardHeading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space"
+                android:gravity="center" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/change_avatar"
+                style="@style/Widget.Mile.OutlineAction"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/small_space"
+                android:text="@string/catalog_change_avatar" />
+
+            <TextView
+                style="@style/Mile.SupportingText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/screen_padding"
+                android:text="@string/email" />
+
+            <TextView
+                android:id="@+id/profile_email"
+                style="@style/Mile.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <LinearLayout
+                android:id="@+id/profile_gender_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Mile.SupportingText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/gender" />
+
+                <TextView
+                    android:id="@+id/profile_gender"
+                    style="@style/Mile.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/profile_logout"
+                style="@style/Widget.Mile.OutlineAction"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/screen_padding"
+                android:text="@string/catalog_logout" />
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/member_progress"
+            android:layout_width="@dimen/catalog_touch_target"
+            android:layout_height="@dimen/catalog_touch_target"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/small_space"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/member_error"
+            style="@style/Mile.SupportingText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/small_space"
+            android:accessibilityLiveRegion="polite"
+            android:text="@string/catalog_profile_error"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/member_retry"
+            style="@style/Widget.Mile.OutlineAction"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/small_space"
+            android:text="@string/retry"
+            android:visibility="gone" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

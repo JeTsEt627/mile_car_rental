@@ -103,7 +103,7 @@ class AccountFragment : Fragment(R.layout.fragment_account) {
         b.avatar.setOnClickListener { photo("avatar") }; b.licensePhoto.setOnClickListener { photo("license") }; b.passport.setOnClickListener { photo("passport") }
         b.login.setOnClickListener { if (model.state.value.page == AccountPage.LOGIN) model.login() else model.open(AccountPage.LOGIN) }
         b.signup.setOnClickListener { model.open(AccountPage.STEP1) }; b.google.setOnClickListener { model.google() }
-        b.next.setOnClickListener { model.next() }; b.back.setOnClickListener { model.back() }; b.logout.setOnClickListener { model.logout() }
+        b.next.setOnClickListener { model.next() }; b.back.setOnClickListener { model.back() }
         b.terms.setOnClickListener { MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.terms).setMessage(R.string.terms_body).setPositiveButton(android.R.string.ok,null).show() }
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
@@ -139,7 +139,7 @@ class AccountFragment : Fragment(R.layout.fragment_account) {
             listOf(b.email,b.password,b.confirmation,b.surname,b.firstName,b.patronymic,b.birth,b.license,b.issued).forEach { it.setText("") }
             b.consent.isChecked = false; b.gender.clearCheck()
         }
-        if (p == AccountPage.HOME || p == AccountPage.SUCCESS) {
+        if (p == AccountPage.SUCCESS) {
             b.password.setText(""); b.confirmation.setText("")
         }
         val credentials = p in setOf(AccountPage.LOGIN,AccountPage.STEP1)
@@ -149,10 +149,9 @@ class AccountFragment : Fragment(R.layout.fragment_account) {
         listOf(b.licenseBox,b.issuedBox,b.avatar,b.licensePhoto,b.passport).forEach { it.isVisible = p == AccountPage.STEP3 }
         b.logo.setImageResource(if (p == AccountPage.SUCCESS) R.drawable.ic_success else R.drawable.ic_mile)
         b.logo.contentDescription = getString(if (p == AccountPage.SUCCESS) R.string.success_title else R.string.logo_description)
-        b.logo.isVisible = p in setOf(AccountPage.CHOICE,AccountPage.SUCCESS,AccountPage.HOME)
+        b.logo.isVisible = p in setOf(AccountPage.CHOICE,AccountPage.SUCCESS)
         b.login.isVisible = p in setOf(AccountPage.CHOICE,AccountPage.LOGIN)
         b.signup.isVisible = b.login.isVisible; b.google.isVisible = p == AccountPage.LOGIN
-        b.logout.isVisible = p == AccountPage.HOME
         b.back.isVisible = p in setOf(AccountPage.LOGIN,AccountPage.STEP1,AccountPage.STEP2,AccountPage.STEP3)
         b.next.isVisible = p in setOf(AccountPage.STEP1,AccountPage.STEP2,AccountPage.STEP3,AccountPage.CONFIRM,AccountPage.SUCCESS)
         b.heading.setText(when(p) {
@@ -163,12 +162,12 @@ class AccountFragment : Fragment(R.layout.fragment_account) {
             AccountPage.STEP3 -> R.string.step3
             AccountPage.CONFIRM -> R.string.confirm_title
             AccountPage.SUCCESS -> R.string.success_title
-            AccountPage.HOME -> R.string.welcome
+            AccountPage.HOME -> R.string.app_name
         })
-        b.explanation.isVisible = p in setOf(AccountPage.CONFIRM,AccountPage.SUCCESS,AccountPage.HOME)
-        b.explanation.setText(when(p) { AccountPage.CONFIRM -> R.string.confirm_body; AccountPage.SUCCESS -> R.string.success_body; else -> R.string.home_hint })
+        b.explanation.isVisible = p in setOf(AccountPage.CONFIRM,AccountPage.SUCCESS)
+        b.explanation.setText(if (p == AccountPage.CONFIRM) R.string.confirm_body else R.string.success_body)
         b.progress.isVisible = s.busy
-        listOf(b.signup,b.google,b.logout,b.back,b.avatar,b.licensePhoto,b.passport).forEach { it.isEnabled = !s.busy }
+        listOf(b.signup,b.google,b.back,b.avatar,b.licensePhoto,b.passport).forEach { it.isEnabled = !s.busy }
         listOf(b.email,b.password,b.confirmation,b.surname,b.firstName,b.patronymic,b.birth,b.license,b.issued,b.consent,b.male,b.female).forEach { it.isEnabled = !s.busy }
         buttons(b,s)
         listOf(b.avatarPreview to model.form.avatar,b.licensePhotoPreview to model.form.licensePhoto,b.passportPreview to model.form.passport).forEach { (image, uri) ->

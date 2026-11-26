@@ -1,0 +1,46 @@
+<resources>
+    <string name="catalog_home">Главная</string>
+    <string name="catalog_heading">Давайте найдём автомобиль</string>
+    <string name="catalog_search_hint">Марка или модель автомобиля</string>
+    <string name="catalog_search_results">Результаты поиска</string>
+    <string name="catalog_load_error">Не удалось загрузить данные. Попробуйте снова.</string>
+    <string name="catalog_search_error">Не удалось выполнить поиск. Попробуйте снова.</string>
+    <string name="catalog_unavailable">Сейчас нет доступных автомобилей</string>
+    <string name="catalog_empty_search">Ничего не найдено. Попробуйте другую марку или модель.</string>
+    <string name="catalog_car_name">%1$s %2$s</string>
+    <string name="catalog_daily_price">%1$s ₽ в день</string>
+    <string name="catalog_car_specs">%1$s · %2$s · %3$s</string>
+    <plurals name="catalog_car_seats">
+        <item quantity="one">%d место</item>
+        <item quantity="few">%d места</item>
+        <item quantity="many">%d мест</item>
+        <item quantity="other">%d мест</item>
+    </plurals>
+    <string name="catalog_book">Забронировать</string>
+    <string name="catalog_details">Детали</string>
+    <string name="catalog_rental">Оформление аренды</string>
+    <string name="catalog_rental_stage">Оформление аренды появится на следующем этапе.</string>
+    <string name="catalog_pickup_address">Адрес выдачи</string>
+    <string name="catalog_settings">Настройки</string>
+    <string name="catalog_profile">Профиль</string>
+    <string name="catalog_member">Пользователь MILE</string>
+    <string name="catalog_email_missing">Адрес не указан</string>
+    <string name="catalog_change_avatar">Изменить аватар</string>
+    <string name="catalog_avatar_error">Не удалось сохранить аватар. Выберите фото и попробуйте снова.</string>
+    <string name="catalog_profile_error">Не удалось загрузить профиль. Попробуйте снова.</string>
+    <string name="catalog_logout">Выйти из профиля</string>
+    <string name="catalog_bookings">Мои бронирования</string>
+    <string name="catalog_bookings_stage">Здесь появятся ваши бронирования после подключения оформления аренды.</string>
+    <string name="catalog_add_car">Подключить свой автомобиль</string>
+    <string name="catalog_add_car_stage">Подача заявки на подключение автомобиля появится на одном из следующих этапов.</string>
+    <string name="catalog_favorites">Избранное</string>
+    <string name="catalog_favorites_stage">Здесь появятся сохранённые автомобили.</string>
+    <string name="catalog_theme">Тема</string>
+    <string name="catalog_theme_current">Текущая тема MILE — Dark Performance.</string>
+    <string name="catalog_notifications">Уведомления</string>
+    <string name="catalog_notifications_unavailable">Откройте настройки Android, чтобы управлять уведомлениями MILE.</string>
+    <string name="catalog_help">Помощь</string>
+    <string name="catalog_help_body">Введите марку или модель, чтобы найти автомобиль. Чтобы сменить аватар, откройте «Настройки» → «Профиль» и выберите фото.</string>
+    <string name="catalog_invite">Пригласи друга</string>
+    <string name="catalog_invite_text">MILE — аренда автомобилей. Твой маршрут. Твои правила.</string>
+</resources>

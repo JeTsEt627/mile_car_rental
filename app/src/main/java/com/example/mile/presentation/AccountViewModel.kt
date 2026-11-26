@@ -12,7 +12,11 @@ import kotlinx.coroutines.withTimeout
 
 enum class AccountPage { CHOICE, LOGIN, STEP1, STEP2, STEP3, CONFIRM, SUCCESS, HOME }
 data class AccountState(val page: AccountPage = AccountPage.CHOICE, val busy: Boolean = false, val error: Int? = null, val url: String? = null)
-class AccountViewModel(private val repository: AccountRepository) : ViewModel() {
+class AccountViewModel(
+    private val repository: AccountRepository,
+    private val onSignedIn: () -> Unit = {},
+    private val onSignedOut: () -> Unit = {},
+) : ViewModel() {
     var form = Registration()
         private set
     private val mutable = MutableStateFlow(AccountState())
@@ -47,14 +51,25 @@ class AccountViewModel(private val repository: AccountRepository) : ViewModel() 
     }
     fun login() {
         if (!RegistrationValidation.email(form.email)) { error(R.string.invalid_email); return }
-        request { repository.login(form.email, form.password); form.password = ""; form.confirmation = ""; mutable.value = AccountState(AccountPage.HOME) }
+        request { repository.login(form.email, form.password); form.password = ""; form.confirmation = ""; enterHome() }
     }
     fun google() = request { mutable.value = mutable.value.copy(url = repository.googleUrl()) }
-    fun callback(code: String) = request { repository.exchangeCode(code); mutable.value = AccountState(AccountPage.HOME) }
+    fun callback(code: String) = request { repository.exchangeCode(code); enterHome() }
     fun logout() = request {
         repository.logout()
-        form = Registration(); created = false; cameraUri = null
-        mutable.value = AccountState()
+        sessionEnded()
+        onSignedOut()
+    }
+    fun sessionEnded() {
+        form = Registration()
+        created = false
+        cameraUri = null
+        origin = AccountPage.CHOICE
+        mutable.value = AccountState(AccountPage.LOGIN)
+    }
+    private fun enterHome() {
+        onSignedIn()
+        mutable.value = AccountState(AccountPage.HOME)
     }
     fun next() {
         val error = when (mutable.value.page) {
@@ -87,7 +102,7 @@ class AccountViewModel(private val repository: AccountRepository) : ViewModel() 
                 if (active) complete() else mutable.value = AccountState(AccountPage.CONFIRM)
             }
             AccountPage.CONFIRM -> request { repository.login(form.email, form.password); complete() }
-            AccountPage.SUCCESS -> open(AccountPage.HOME)
+            AccountPage.SUCCESS -> enterHome()
             else -> Unit
         }
     }

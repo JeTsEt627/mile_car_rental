@@ -18,11 +18,7 @@
 <string name="body_2">Аренда без лишних сложностей и неожиданностей</string>
 <string name="title_3">Больше свободы в пути</string>
 <string name="body_3">Выбирай, бронируй и отправляйся навстречу планам</string>
-<string name="welcome">Добро пожаловать в MILE</string>
 <string name="auth_stage">Вход и регистрация</string>
-<string name="lab2_hint">Знакомство завершено. Вход и регистрация скоро появятся.</string>
-<string name="home_hint">Твой следующий маршрут начинается здесь.</string>
-<string name="close">Закрыть приложение</string>
 <string name="checking">Проверяем подключение…</string>
 <string name="loading">Загружаем MILE…</string>
 </resources>

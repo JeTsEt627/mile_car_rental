@@ -45,6 +45,16 @@ class EntryViewModel(private val repository: EntryRepository, private val saved:
         } catch (cancelled: CancellationException) { throw cancelled }
         catch (_: Exception) { mutable.value = EntryState(Screen.CONNECTION, error = EntryError.STORAGE) }
     }
+    fun signedIn() {
+        if (mutable.value.screen == Screen.AUTH) mutable.value = EntryState(Screen.HOME)
+    }
+    fun signedOut() {
+        if (mutable.value.screen != Screen.HOME && mutable.value.screen != Screen.CONNECTION) return
+        operation?.cancel()
+        operation = null
+        mutable.value = if (repository.isOnline()) EntryState(Screen.AUTH)
+            else EntryState(Screen.CONNECTION, error = EntryError.OFFLINE)
+    }
     fun serverErrorShown() { mutable.value = mutable.value.copy(showServerError = false) }
     fun retry() {
         if (operation?.isActive == true) return

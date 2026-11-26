@@ -1,0 +1,60 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:focusableInTouchMode="true"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/catalog_padding"
+        android:gravity="center_vertical"
+        android:minHeight="56dp">
+
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/catalog_back"
+            android:layout_width="@dimen/catalog_touch_target"
+            android:layout_height="@dimen/catalog_touch_target"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/back"
+            app:srcCompat="@drawable/ic_catalog_back" />
+
+        <TextView
+            android:id="@+id/catalog_title"
+            style="@style/Mile.CatalogHeading"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:accessibilityHeading="true" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <include
+            android:id="@+id/catalog_list"
+            layout="@layout/view_catalog_list" />
+
+        <include
+            android:id="@+id/catalog_member"
+            layout="@layout/view_catalog_member" />
+
+        <include
+            android:id="@+id/catalog_destination"
+            layout="@layout/view_catalog_destination" />
+    </FrameLayout>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/catalog_tabs"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/surface"
+        app:itemActiveIndicatorStyle="@null"
+        app:itemIconTint="@color/catalog_tab_tint"
+        app:itemTextColor="@color/catalog_tab_tint"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/catalog_tabs" />
+</LinearLayout>

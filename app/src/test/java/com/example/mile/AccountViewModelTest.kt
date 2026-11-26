@@ -72,6 +72,6 @@ class AccountViewModelTest {
  }
  @Test fun logoutClearsDocumentsAndCredentials() = runTest {
   val vm = AccountViewModel(AccountFake()); valid(vm); vm.open(AccountPage.HOME); vm.logout(); advanceUntilIdle()
-  assertEquals(AccountPage.CHOICE,vm.state.value.page); assertNull(vm.form.passport); assertEquals("",vm.form.password)
+  assertEquals(AccountPage.LOGIN,vm.state.value.page); assertNull(vm.form.passport); assertEquals("",vm.form.password)
  }
 }

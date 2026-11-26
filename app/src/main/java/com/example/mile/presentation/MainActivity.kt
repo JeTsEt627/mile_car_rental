@@ -17,9 +17,10 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.mile.MileApplication
 import com.example.mile.R
+import com.example.mile.data.SupabaseAccountRepository
 import com.example.mile.databinding.ActivityMainBinding
 import com.example.mile.domain.Screen
-import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
@@ -30,9 +31,24 @@ class MainActivity : AppCompatActivity() {
     }
     val account: AccountViewModel by viewModels {
         viewModelFactory { initializer {
-            AccountViewModel(com.example.mile.data.SupabaseAccountRepository(applicationContext, (application as MileApplication).repository))
+            val entryModel = model
+            val catalogModel = catalog
+            AccountViewModel(
+                SupabaseAccountRepository(applicationContext, (application as MileApplication).repository),
+                onSignedIn = entryModel::signedIn,
+                onSignedOut = {
+                    catalogModel.reset()
+                    entryModel.signedOut()
+                },
+            )
         } }
     }
+    val catalog: CatalogViewModel by viewModels {
+        viewModelFactory {
+            initializer { CatalogViewModel((application as MileApplication).catalogRepository) }
+        }
+    }
+
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
         handleAuthIntent(intent)
@@ -61,15 +77,21 @@ class MainActivity : AppCompatActivity() {
         }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                model.state.collect { state ->
-                    val tag = state.screen.name
-                    if (supportFragmentManager.findFragmentById(R.id.content)?.tag != tag) {
-                        val fragment = if (state.screen == Screen.ONBOARDING) OnboardingFragment()
-                            else if (state.screen == Screen.AUTH || state.screen == Screen.HOME) {
-                                if (state.screen == Screen.HOME && account.state.value.page == AccountPage.CHOICE) account.open(AccountPage.HOME)
-                                AccountFragment()
-                            } else MessageFragment.newInstance(state.screen)
-                        supportFragmentManager.beginTransaction().replace(R.id.content, fragment, tag).commitNow()
+                combine(model.state, account.state) { entry, _ -> entry }.collect { state ->
+                    val destination = resolveDestination(state.screen)
+                    val previous = supportFragmentManager.findFragmentById(R.id.content)?.tag
+                    if (previous != destination.name) {
+                        val fragment = when (destination) {
+                            Screen.ONBOARDING -> OnboardingFragment()
+                            Screen.AUTH -> AccountFragment()
+                            Screen.HOME -> CatalogFragment()
+                            else -> MessageFragment.newInstance(destination)
+                        }
+                        if (destination == Screen.CONNECTION && previous == Screen.HOME.name) catalog.connectionLost()
+                        if (destination == Screen.HOME && previous == Screen.CONNECTION.name) catalog.reconnect()
+                        supportFragmentManager.beginTransaction()
+                            .replace(R.id.content, fragment, destination.name)
+                            .commitNow()
                     }
                     if (state.showServerError) {
                         if (supportFragmentManager.findFragmentByTag("server_error") == null) {
@@ -80,5 +102,16 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
+    }
+
+    private fun resolveDestination(screen: Screen): Screen {
+        val page = account.state.value.page
+        if (screen == Screen.AUTH && page == AccountPage.HOME) {
+            catalog.reset()
+            account.sessionEnded()
+        }
+        if (screen != Screen.HOME) return screen
+        if (page == AccountPage.CHOICE) account.open(AccountPage.HOME)
+        return if (account.state.value.page == AccountPage.HOME) Screen.HOME else Screen.AUTH
     }
 }

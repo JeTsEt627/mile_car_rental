@@ -3,7 +3,6 @@
 <string name="signup">Зарегистрироваться</string>
 <string name="google">Войти через Google</string>
 <string name="back">Назад</string>
-<string name="logout">Выйти из аккаунта</string>
 <string name="email">Электронная почта</string>
 <string name="password">Пароль</string>
 <string name="confirmation">Повторите пароль</string>

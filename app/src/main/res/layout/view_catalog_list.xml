@@ -1,0 +1,81 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <androidx.appcompat.widget.SearchView
+        android:id="@+id/car_search"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/catalog_padding"
+        android:layout_marginTop="@dimen/small_space"
+        android:background="@drawable/bg_catalog_search"
+        android:inputType="textCapSentences"
+        android:minHeight="@dimen/catalog_touch_target"
+        android:saveEnabled="false"
+        app:iconifiedByDefault="false"
+        app:queryBackground="@android:color/transparent"
+        app:queryHint="@string/catalog_search_hint" />
+
+    <TextView
+        android:id="@+id/catalog_heading"
+        style="@style/Mile.CardHeading"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/catalog_padding"
+        android:layout_marginTop="@dimen/space"
+        android:accessibilityHeading="true"
+        android:text="@string/catalog_heading" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/car_cards"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingHorizontal="@dimen/catalog_padding"
+            android:paddingTop="@dimen/space"
+            android:scrollbars="vertical" />
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/catalog_status"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="@dimen/catalog_padding">
+
+                <ProgressBar
+                    android:id="@+id/catalog_progress"
+                    android:layout_width="@dimen/catalog_touch_target"
+                    android:layout_height="@dimen/catalog_touch_target" />
+
+                <TextView
+                    android:id="@+id/catalog_message"
+                    style="@style/Mile.Body"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:accessibilityLiveRegion="polite"
+                    android:gravity="center" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/catalog_retry"
+                    style="@style/Widget.Mile.OutlineAction"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/small_space"
+                    android:text="@string/retry" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </FrameLayout>
+</LinearLayout>
