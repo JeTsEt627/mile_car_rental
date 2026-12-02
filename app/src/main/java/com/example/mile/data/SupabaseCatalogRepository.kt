@@ -5,24 +5,13 @@ import android.graphics.Bitmap
 import android.graphics.ImageDecoder
 import androidx.core.content.edit
 import androidx.core.net.toUri
-import com.example.mile.BuildConfig
 import com.example.mile.domain.Car
 import com.example.mile.domain.CatalogRepository
 import com.example.mile.domain.MemberProfile
-import io.github.jan.supabase.auth.auth
-import io.github.jan.supabase.auth.user.UserSession
-import io.ktor.client.HttpClient
 import io.ktor.client.call.body
-import io.ktor.client.engine.okhttp.OkHttp
-import io.ktor.client.plugins.HttpTimeout
-import io.ktor.client.request.HttpRequestBuilder
-import io.ktor.client.request.bearerAuth
 import io.ktor.client.request.header
 import io.ktor.client.request.parameter
-import io.ktor.client.request.request
 import io.ktor.client.request.setBody
-import io.ktor.client.statement.HttpResponse
-import io.ktor.client.statement.bodyAsText
 import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpMethod
@@ -30,8 +19,6 @@ import io.ktor.http.HttpStatusCode
 import io.ktor.http.contentType
 import io.ktor.http.isSuccess
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -46,24 +33,15 @@ import java.nio.ByteBuffer
 
 class SupabaseCatalogRepository(
     private val context: Context,
-    private val entry: AndroidEntryRepository,
+    private val remote: SupabaseDataClient,
 ) : CatalogRepository {
     private val preferences = context.getSharedPreferences("mile_catalog", Context.MODE_PRIVATE)
     private val json = Json { ignoreUnknownKeys = true }
-    private val client = HttpClient(OkHttp) {
-        followRedirects = false
-        install(HttpTimeout) {
-            connectTimeoutMillis = 10_000
-            requestTimeoutMillis = 20_000
-        }
-    }
-    private val refreshMutex = Mutex()
-
     override suspend fun cars(query: String): List<Car> = withContext(Dispatchers.IO) {
         val cars = mutableListOf<Car>()
         var cursor = 0L
         while (true) {
-            val response = request("rest/v1/rpc/search_available_cars") {
+            val response = remote.request("rest/v1/rpc/search_available_cars") {
                 method = HttpMethod.Post
                 contentType(ContentType.Application.Json)
                 setBody(buildJsonObject {
@@ -93,8 +71,8 @@ class SupabaseCatalogRepository(
     }
 
     override suspend fun profile(): MemberProfile = withContext(Dispatchers.IO) {
-        val user = checkNotNull(auth().currentUserOrNull())
-        val response = request("rest/v1/profiles") {
+        val user = checkNotNull(remote.auth().currentUserOrNull())
+        val response = remote.request("rest/v1/profiles") {
             parameter("id", "eq.${user.id}")
             parameter("select", "first_name,surname,gender")
             parameter("limit", 1)
@@ -104,7 +82,7 @@ class SupabaseCatalogRepository(
         val name = row?.let { "${it.firstName} ${it.surname}".trim() }
             ?: user.userMetadata?.get("full_name")?.jsonPrimitive?.contentOrNull
             ?: user.userMetadata?.get("name")?.jsonPrimitive?.contentOrNull
-        val avatar = request("storage/v1/object/authenticated/mile-documents/${user.id}/avatar")
+        val avatar = remote.request("storage/v1/object/authenticated/mile-documents/${user.id}/avatar")
 
         MemberProfile(name, user.email, row?.gender, when {
             avatar.status.isSuccess() -> {
@@ -117,10 +95,10 @@ class SupabaseCatalogRepository(
     }
 
     override suspend fun uploadAvatar(uri: String): ByteArray = withContext(Dispatchers.IO) {
-        val user = checkNotNull(auth().currentUserOrNull())
+        val user = checkNotNull(remote.auth().currentUserOrNull())
         val source = ImageDecoder.createSource(context.contentResolver, uri.toUri())
         val photo = avatarJpeg(source)
-        val response = request("storage/v1/object/mile-documents/${user.id}/avatar") {
+        val response = remote.request("storage/v1/object/mile-documents/${user.id}/avatar") {
             method = HttpMethod.Post
             header("x-upsert", "true")
             header(HttpHeaders.CacheControl, "max-age=0")
@@ -162,45 +140,7 @@ class SupabaseCatalogRepository(
         }
     }
 
-    private suspend fun queryKey() = "query_${checkNotNull(auth().currentUserOrNull()).id}"
-
-    private suspend fun auth() = checkNotNull(entry.client).auth.also { it.awaitInitialization() }
-
-    private suspend fun request(path: String, configure: HttpRequestBuilder.() -> Unit = {}) =
-        auth().let { auth ->
-            suspend fun send(token: String) = client.request("${BuildConfig.SUPABASE_URL.trimEnd('/')}/$path") {
-                header("apikey", BuildConfig.SUPABASE_KEY)
-                bearerAuth(token)
-                configure()
-            }
-
-            suspend fun refresh(session: UserSession) = refreshMutex.withLock {
-                val current = checkNotNull(auth.currentSessionOrNull())
-                check(current.user?.id == session.user?.id)
-                if (current.accessToken == session.accessToken) auth.refreshCurrentSession()
-                checkNotNull(auth.currentSessionOrNull()).also { check(it.user?.id == session.user?.id) }
-            }
-
-            val current = checkNotNull(auth.currentSessionOrNull())
-            val expiring = current.expiresAt.toEpochMilliseconds() <= System.currentTimeMillis() + 10_000
-            val session = if (expiring) refresh(current) else current
-            val response = send(session.accessToken)
-            if (response.status == HttpStatusCode.Unauthorized) send(refresh(session).accessToken) else response
-        }
-
-    @Serializable
-    private data class CarRow(
-        val id: Long,
-        val make: String,
-        val model: String,
-        @SerialName("daily_rate") val dailyRate: Int,
-        val transmission: String,
-        val fuel: String,
-        val seats: Int,
-        @SerialName("pickup_address") val pickupAddress: String,
-    ) {
-        fun toCar() = Car(id, make, model, dailyRate, transmission, fuel, seats, pickupAddress)
-    }
+    private suspend fun queryKey() = "query_${checkNotNull(remote.auth().currentUserOrNull()).id}"
 
     @Serializable
     private data class ProfileRow(
