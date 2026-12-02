@@ -27,6 +27,15 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:accessibilityHeading="true" />
+
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/catalog_favorite"
+            android:layout_width="@dimen/catalog_touch_target"
+            android:layout_height="@dimen/catalog_touch_target"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/rental_favorite_add"
+            android:visibility="gone"
+            app:srcCompat="@drawable/ic_rental_heart_outline" />
     </LinearLayout>
 
     <FrameLayout
@@ -45,6 +54,14 @@
         <include
             android:id="@+id/catalog_destination"
             layout="@layout/view_catalog_destination" />
+
+        <include
+            android:id="@+id/catalog_bookings"
+            layout="@layout/view_catalog_bookings" />
+
+        <include
+            android:id="@+id/rental_success"
+            layout="@layout/view_rental_success" />
     </FrameLayout>
 
     <com.google.android.material.bottomnavigation.BottomNavigationView

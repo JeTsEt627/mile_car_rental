@@ -152,7 +152,8 @@ class SupabaseRentalRepository(private val remote: SupabaseDataClient) : RentalR
 
     private suspend fun HttpResponse.requireSuccess() {
         if (status.isSuccess()) return
-        val error = runCatching { json.decodeFromString<ServerError>(bodyAsText()) }.getOrNull()
+        val body = bodyAsText()
+        val error = runCatching { json.decodeFromString<ServerError>(body) }.getOrNull()
         val reason = when (error?.message) {
             "car_unavailable" -> RentalFailure.UNAVAILABLE
             "invalid_rental_dates" -> RentalFailure.DATES

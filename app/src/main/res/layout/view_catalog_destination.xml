@@ -1,4 +1,5 @@
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
@@ -10,52 +11,330 @@
         android:orientation="vertical"
         android:padding="@dimen/catalog_padding">
 
+        <include
+            android:id="@+id/destination_status"
+            layout="@layout/view_rental_status" />
+
         <LinearLayout
-            android:id="@+id/destination_car"
+            android:id="@+id/destination_content"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <ImageView
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/catalog_card_art_height"
-                android:importantForAccessibility="no"
-                android:src="@drawable/art_catalog_car" />
-
-            <TextView
-                android:id="@+id/destination_name"
-                style="@style/Mile.CardHeading"
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/surface"
+                app:cardCornerRadius="@dimen/catalog_card_radius"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/outline"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/space">
+
+                    <ImageView
+                        android:id="@+id/destination_art"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/catalog_card_art_height"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/art_catalog_car" />
+
+                    <TextView
+                        android:id="@+id/destination_name"
+                        style="@style/Mile.CardHeading"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/small_space" />
+
+                    <TextView
+                        android:id="@+id/destination_rate"
+                        style="@style/Mile.Body"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/small_space"
+                        android:textColor="@color/accent" />
+
+                    <TextView
+                        android:id="@+id/destination_specs"
+                        style="@style/Mile.SupportingText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/small_space" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                style="@style/Mile.SupportingText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/catalog_pickup_address"
                 android:layout_marginTop="@dimen/space" />
-
-            <TextView
-                android:id="@+id/destination_rate"
-                style="@style/Mile.Body"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/small_space"
-                android:textColor="@color/accent" />
-
-            <TextView
-                android:id="@+id/destination_specs"
-                style="@style/Mile.SupportingText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/small_space" />
-
-            <TextView
-                style="@style/Mile.SupportingText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/screen_padding"
-                android:text="@string/catalog_pickup_address" />
 
             <TextView
                 android:id="@+id/destination_address"
                 style="@style/Mile.Body"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
+
+            <LinearLayout
+                android:id="@+id/destination_description"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Mile.SupportingText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/rental_description"
+                    android:layout_marginTop="@dimen/small_space" />
+
+                <TextView
+                    android:id="@+id/description_text"
+                    style="@style/Mile.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/destination_dates"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Mile.SupportingText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/rental_start"
+                    android:layout_marginTop="@dimen/small_space" />
+
+                <TextView
+                    android:id="@+id/rental_start_date"
+                    style="@style/Mile.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <TextView
+                    style="@style/Mile.SupportingText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/rental_end"
+                    android:layout_marginTop="@dimen/small_space" />
+
+                <TextView
+                    android:id="@+id/rental_end_date"
+                    style="@style/Mile.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/destination_date_actions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Mile.SupportingText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/rental_timezone"
+                    android:layout_marginTop="@dimen/small_space" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/change_dates"
+                    style="@style/Widget.Mile.OutlineAction"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/small_space"
+                    android:text="@string/rental_change_dates" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/driver_form"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/small_space"
+                    android:hint="@string/rental_driver_name">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/driver_input_name"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:importantForAutofill="no"
+                        android:inputType="textPersonName|textCapWords"
+                        android:maxLength="160"
+                        android:maxLines="1"
+                        android:saveEnabled="false" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/small_space"
+                    android:hint="@string/rental_driver_license">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/driver_input_license"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:importantForAutofill="no"
+                        android:inputType="textVisiblePassword"
+                        android:maxLength="20"
+                        android:maxLines="1"
+                        android:saveEnabled="false" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/booking_information"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Mile.SupportingText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/rental_driver_name"
+                    android:layout_marginTop="@dimen/small_space" />
+
+                <TextView
+                    android:id="@+id/booking_driver_name"
+                    style="@style/Mile.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <TextView
+                    style="@style/Mile.SupportingText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/rental_driver_license"
+                    android:layout_marginTop="@dimen/small_space" />
+
+                <TextView
+                    android:id="@+id/booking_driver_license"
+                    style="@style/Mile.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <TextView
+                    style="@style/Mile.SupportingText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/rental_booking_status"
+                    android:layout_marginTop="@dimen/small_space" />
+
+                <TextView
+                    android:id="@+id/booking_status_value"
+                    style="@style/Mile.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/destination_pricing"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space"
+                app:cardBackgroundColor="@color/surface"
+                app:cardCornerRadius="@dimen/catalog_card_radius"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/outline"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/space">
+
+                    <TextView
+                        style="@style/Mile.SupportingText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/rental_cost" />
+
+                    <TextView
+                        android:id="@+id/rental_cost_value"
+                        style="@style/Mile.Body"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+
+                    <TextView
+                        style="@style/Mile.SupportingText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/rental_insurance"
+                        android:layout_marginTop="@dimen/small_space" />
+
+                    <TextView
+                        android:id="@+id/rental_insurance_value"
+                        style="@style/Mile.Body"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+
+                    <TextView
+                        style="@style/Mile.SupportingText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/rental_total"
+                        android:layout_marginTop="@dimen/space" />
+
+                    <TextView
+                        android:id="@+id/rental_total_value"
+                        style="@style/Mile.CardHeading"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/accent" />
+
+                    <LinearLayout
+                        android:id="@+id/rental_deposit_row"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Mile.SupportingText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/rental_deposit"
+                            android:layout_marginTop="@dimen/small_space" />
+
+                        <TextView
+                            android:id="@+id/rental_deposit_value"
+                            style="@style/Mile.Body"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/destination_action"
+                style="@style/Widget.Mile.CatalogAction"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/small_space" />
+
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/destination_pending"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:indeterminate="true"
+                android:visibility="gone" />
         </LinearLayout>
 
         <TextView

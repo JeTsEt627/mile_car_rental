@@ -1,0 +1,63 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/booking_section"
+        style="@style/Mile.SupportingText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/small_space"
+        android:accessibilityHeading="true" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/booking_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/space"
+        app:cardBackgroundColor="@color/surface"
+        app:cardCornerRadius="@dimen/catalog_card_radius"
+        app:cardElevation="0dp"
+        app:strokeColor="@color/outline"
+        app:strokeWidth="1dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="@dimen/catalog_touch_target"
+            android:orientation="horizontal"
+            android:padding="@dimen/space">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/booking_car_name"
+                    style="@style/Mile.CardHeading"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <TextView
+                    android:id="@+id/booking_date"
+                    style="@style/Mile.SupportingText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/small_space" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/booking_chevron"
+                android:layout_width="@dimen/space"
+                android:layout_height="@dimen/space"
+                android:layout_marginStart="@dimen/small_space"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_catalog_next" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>

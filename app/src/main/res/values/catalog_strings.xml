@@ -19,7 +19,6 @@
     <string name="catalog_book">Забронировать</string>
     <string name="catalog_details">Детали</string>
     <string name="catalog_rental">Оформление аренды</string>
-    <string name="catalog_rental_stage">Оформление аренды появится на следующем этапе.</string>
     <string name="catalog_pickup_address">Адрес выдачи</string>
     <string name="catalog_settings">Настройки</string>
     <string name="catalog_profile">Профиль</string>
@@ -30,11 +29,9 @@
     <string name="catalog_profile_error">Не удалось загрузить профиль. Попробуйте снова.</string>
     <string name="catalog_logout">Выйти из профиля</string>
     <string name="catalog_bookings">Мои бронирования</string>
-    <string name="catalog_bookings_stage">Здесь появятся ваши бронирования после подключения оформления аренды.</string>
     <string name="catalog_add_car">Подключить свой автомобиль</string>
     <string name="catalog_add_car_stage">Подача заявки на подключение автомобиля появится на одном из следующих этапов.</string>
     <string name="catalog_favorites">Избранное</string>
-    <string name="catalog_favorites_stage">Здесь появятся сохранённые автомобили.</string>
     <string name="catalog_theme">Тема</string>
     <string name="catalog_theme_current">Текущая тема MILE — Dark Performance.</string>
     <string name="catalog_notifications">Уведомления</string>

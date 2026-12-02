@@ -45,7 +45,10 @@ class MainActivity : AppCompatActivity() {
     }
     val catalog: CatalogViewModel by viewModels {
         viewModelFactory {
-            initializer { CatalogViewModel((application as MileApplication).catalogRepository) }
+            initializer {
+                val mile = application as MileApplication
+                CatalogViewModel(mile.catalogRepository, mile.rentalRepository)
+            }
         }
     }
 

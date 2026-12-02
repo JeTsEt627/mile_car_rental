@@ -1,0 +1,51 @@
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:visibility="gone">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/catalog_padding">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingVertical="@dimen/screen_padding">
+
+            <ImageView
+                android:layout_width="@dimen/catalog_avatar_size"
+                android:layout_height="@dimen/catalog_avatar_size"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_success" />
+
+            <TextView
+                style="@style/Mile.CardHeading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space"
+                android:gravity="center"
+                android:text="@string/rental_success_body" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/go_bookings"
+            style="@style/Widget.Mile.OutlineAction"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/rental_go_bookings" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/go_home"
+            style="@style/Widget.Mile.CatalogAction"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/small_space"
+            android:text="@string/rental_go_home" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

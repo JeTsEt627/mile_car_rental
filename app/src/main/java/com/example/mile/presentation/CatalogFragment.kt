@@ -47,10 +47,11 @@ class CatalogFragment : Fragment(R.layout.fragment_catalog) {
         list.carCards.layoutManager = LinearLayoutManager(requireContext())
         list.carCards.adapter = adapter
 
+        val rental = RentalViews(this, binding, model)
         // MainActivity already applies system bar padding to the fragment container.
         ViewCompat.setOnApplyWindowInsetsListener(binding.catalogTabs) { _, insets -> insets }
         ViewCompat.setOnApplyWindowInsetsListener(view) { _, insets ->
-            binding.catalogTabs.isVisible = !insets.isVisible(WindowInsetsCompat.Type.ime())
+            binding.catalogTabs.isVisible = model.state.value.page.showsTabs && !insets.isVisible(WindowInsetsCompat.Type.ime())
             insets
         }
 
@@ -62,13 +63,13 @@ class CatalogFragment : Fragment(R.layout.fragment_catalog) {
         }
         list.catalogRetry.setOnClickListener { model.retry() }
         binding.catalogTabs.setOnItemSelectedListener { item ->
-            if (account.state.value.busy) return@setOnItemSelectedListener false
+            if (account.state.value.busy || model.state.value.rental.busy) return@setOnItemSelectedListener false
             hideKeyboard(list.carSearch)
             openTab(item.itemId)
             true
         }
         binding.catalogTabs.setOnItemReselectedListener { item ->
-            if (!account.state.value.busy) {
+            if (!account.state.value.busy && !model.state.value.rental.busy) {
                 hideKeyboard(list.carSearch)
                 openTab(item.itemId)
             }
@@ -87,6 +88,7 @@ class CatalogFragment : Fragment(R.layout.fragment_catalog) {
                 launch {
                     model.state.collect { state ->
                         render(binding, adapter, state, account.state.value.busy)
+                        rental.render(state)
                     }
                 }
                 launch {
@@ -195,36 +197,49 @@ class CatalogFragment : Fragment(R.layout.fragment_catalog) {
             CatalogPage.ADD_CAR -> R.string.catalog_add_car
             CatalogPage.DETAILS -> R.string.catalog_details
             CatalogPage.RENTAL -> R.string.catalog_rental
+            CatalogPage.RENTAL_SUCCESS -> R.string.rental_success_title
+            CatalogPage.BOOKING_DETAILS -> R.string.catalog_bookings
         })
-        binding.catalogBack.isVisible = page !in setOf(CatalogPage.HOME, CatalogPage.SETTINGS, CatalogPage.FAVORITES)
-        binding.catalogBack.isEnabled = !signingOut
+        if (page == CatalogPage.BOOKING_DETAILS && state.rental.bookingId != null) {
+            binding.catalogTitle.text = getString(R.string.rental_booking_title, state.rental.bookingId)
+        }
+        binding.catalogBack.isVisible = page !in setOf(
+            CatalogPage.HOME, CatalogPage.SETTINGS, CatalogPage.FAVORITES, CatalogPage.RENTAL_SUCCESS,
+        )
+        binding.catalogBack.isEnabled = !signingOut && !state.rental.busy
+        val imeVisible = ViewCompat.getRootWindowInsets(binding.root)?.isVisible(WindowInsetsCompat.Type.ime()) == true
+        binding.catalogTabs.isVisible = page.showsTabs && !imeVisible
         val tab = when (page) {
-            CatalogPage.SETTINGS, CatalogPage.PROFILE, CatalogPage.BOOKINGS, CatalogPage.ADD_CAR -> R.id.tab_settings
+            CatalogPage.SETTINGS, CatalogPage.PROFILE, CatalogPage.BOOKINGS, CatalogPage.ADD_CAR,
+            CatalogPage.BOOKING_DETAILS -> R.id.tab_settings
             CatalogPage.FAVORITES -> R.id.tab_favorites
+            CatalogPage.DETAILS -> if (state.fromFavorites) R.id.tab_favorites else R.id.tab_home
             else -> R.id.tab_home
         }
         binding.catalogTabs.menu.findItem(tab).isChecked = true
 
         binding.catalogList.root.isVisible = page.isList
         binding.catalogMember.root.isVisible = page.showsProfile
-        binding.catalogDestination.root.isVisible = !page.isList && !page.showsProfile
 
         when {
             page.isList -> renderList(binding, adapter, state)
             page.showsProfile -> renderMember(binding, state, signingOut)
-            else -> renderDestination(binding, state)
         }
     }
 
     private fun renderList(binding: FragmentCatalogBinding, adapter: CarAdapter, state: CatalogState) =
         with(binding.catalogList) {
-            if (carSearch.query.toString() != state.query) carSearch.setQuery(state.query, false)
+            val favorites = state.page == CatalogPage.FAVORITES
+            carSearch.isVisible = !favorites
+            if (!favorites && carSearch.query.toString() != state.query) carSearch.setQuery(state.query, false)
             catalogHeading.isVisible = state.page == CatalogPage.HOME
-            val loading = state.catalogStatus in setOf(LoadStatus.IDLE, LoadStatus.LOADING)
-            val failed = state.catalogStatus == LoadStatus.FAILED
+            val status = if (favorites) state.rental.status else state.catalogStatus
+            val cars = if (favorites) state.rental.favorites else state.cars
+            val loading = status in setOf(LoadStatus.IDLE, LoadStatus.LOADING)
+            val failed = status == LoadStatus.FAILED
             val searching = state.page == CatalogPage.SEARCH
-            val showList = !loading && !failed && state.cars.isNotEmpty()
-            adapter.submitList(state.cars)
+            val showList = !loading && !failed && cars.isNotEmpty()
+            adapter.submitList(cars)
             carCards.isVisible = showList
             catalogStatus.isVisible = !showList
             catalogProgress.isVisible = loading
@@ -234,6 +249,7 @@ class CatalogFragment : Fragment(R.layout.fragment_catalog) {
                 failed && searching -> R.string.catalog_search_error
                 failed -> R.string.catalog_load_error
                 searching -> R.string.catalog_empty_search
+                favorites -> R.string.rental_favorites_empty
                 else -> R.string.catalog_unavailable
             })
         }
@@ -276,32 +292,21 @@ class CatalogFragment : Fragment(R.layout.fragment_catalog) {
         }
     }
 
-    private fun renderDestination(binding: FragmentCatalogBinding, state: CatalogState) =
-        with(binding.catalogDestination) {
-            val car = state.selectedCar
-            destinationCar.isVisible = car != null
-            if (car != null) {
-                destinationName.text = getString(R.string.catalog_car_name, car.make, car.model)
-                destinationRate.text = resources.dailyRate(car)
-                destinationSpecs.text = resources.carSpecs(car)
-                destinationAddress.text = car.pickupAddress
-            }
-            val message = when (state.page) {
-                CatalogPage.RENTAL -> R.string.catalog_rental_stage
-                CatalogPage.FAVORITES -> R.string.catalog_favorites_stage
-                CatalogPage.BOOKINGS -> R.string.catalog_bookings_stage
-                CatalogPage.ADD_CAR -> R.string.catalog_add_car_stage
-                else -> null
-            }
-            destinationMessage.isVisible = message != null
-            message?.let(destinationMessage::setText)
-        }
-
     private fun CatalogNotice.message() = when (this) {
         CatalogNotice.LOAD -> R.string.catalog_load_error
         CatalogNotice.SEARCH -> R.string.catalog_search_error
         CatalogNotice.PROFILE -> R.string.catalog_profile_error
         CatalogNotice.AVATAR -> R.string.catalog_avatar_error
+        CatalogNotice.FAVORITE -> R.string.rental_favorite_error
+        CatalogNotice.UNFAVORITE -> R.string.rental_unfavorite_error
+        CatalogNotice.BOOK -> R.string.rental_request_error
+        CatalogNotice.CANCEL -> R.string.rental_cancel_error
+        CatalogNotice.CAR_UNAVAILABLE -> R.string.rental_unavailable_error
+        CatalogNotice.RENTAL_DATES -> R.string.rental_date_error
+        CatalogNotice.PRICE_CHANGED -> R.string.rental_price_error
+        CatalogNotice.DRIVER -> R.string.rental_driver_error
+        CatalogNotice.OVERLAP -> R.string.rental_overlap_error
+        CatalogNotice.BOOKING_INACTIVE -> R.string.rental_inactive_error
     }
 
     private fun showError(message: Int) {
